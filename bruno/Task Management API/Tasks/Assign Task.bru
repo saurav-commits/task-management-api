@@ -1,0 +1,48 @@
+meta {
+  name: Assign Task
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/tasks/{{taskId}}/assignments
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "userId": "fdf5fc8a-adb5-49a0-a010-a84643109315"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  // Save the assigned user ID
+  bru.setEnvVar(
+    "assignedUserId",
+    "fdf5fc8a-adb5-49a0-a010-a84643109315"
+  );
+
+  console.log(
+    "Assigned User ID saved:",
+    "fdf5fc8a-adb5-49a0-a010-a84643109315"
+  );
+
+  // Save notification job ID
+  if (response.data?.notificationJobId) {
+    bru.setEnvVar(
+      "jobId",
+      response.data.notificationJobId
+    );
+
+    console.log(
+      "Job ID saved:",
+      response.data.notificationJobId
+    );
+  }
+}

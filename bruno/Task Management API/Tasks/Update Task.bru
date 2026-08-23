@@ -1,0 +1,22 @@
+meta {
+  name: Update Task
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://localhost:3000/tasks/{{taskId}}
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "title": "Updated Bruno API Test Task",
+    "status": "in_progress",
+    "priority": "urgent"
+  }
+}

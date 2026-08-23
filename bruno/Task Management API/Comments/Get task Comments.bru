@@ -1,0 +1,14 @@
+meta {
+  name: Get Task Comments
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/tasks/{{taskId}}/comments
+  body: none
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}

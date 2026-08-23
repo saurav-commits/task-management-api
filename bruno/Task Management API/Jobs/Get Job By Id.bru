@@ -1,0 +1,14 @@
+meta {
+  name: Get Job By ID
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000/jobs/{{jobId}}
+  body: none
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}

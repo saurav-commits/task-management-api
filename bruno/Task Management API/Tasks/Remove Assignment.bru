@@ -1,0 +1,14 @@
+meta {
+  name: Remove Assignment
+  type: http
+  seq: 7
+}
+
+delete {
+  url: http://localhost:3000/tasks/{{taskId}}/assignments/{{assignedUserId}}
+  body: none
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}

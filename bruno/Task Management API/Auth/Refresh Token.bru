@@ -1,0 +1,28 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/auth/refresh
+  body: json
+}
+
+body:json {
+  {
+    "refreshToken": "{{refreshToken}}"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  if (response.data?.accessToken) {
+    bru.setEnvVar(
+      "accessToken",
+      response.data.accessToken
+    );
+    console.log("New access token saved");
+  }
+}

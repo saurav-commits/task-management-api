@@ -1,0 +1,34 @@
+meta {
+  name: Add Member
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/members
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "userId": "EVAN_UUID_HERE",
+    "role": "member"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  const body =
+    typeof response === "string"
+      ? JSON.parse(response)
+      : response;
+
+  if (body.data) {
+    bru.setEnvVar("memberUserId", "EVAN_UUID_HERE");
+  }
+}

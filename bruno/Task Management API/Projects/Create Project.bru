@@ -1,0 +1,30 @@
+meta {
+  name: Create Project
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/projects
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Bruno Test Project",
+    "description": "Project created through the Bruno API collection"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  if (response.data?.id) {
+    bru.setEnvVar("projectId", response.data.id);
+    console.log("Project ID saved:", response.data.id);
+  }
+}

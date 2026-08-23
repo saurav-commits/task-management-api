@@ -1,0 +1,20 @@
+meta {
+  name: Update Comment
+  type: http
+  seq: 3
+}
+
+patch {
+  url: http://localhost:3000/comments/{{commentId}}
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "content": "This comment was updated through the Bruno collection."
+  }
+}

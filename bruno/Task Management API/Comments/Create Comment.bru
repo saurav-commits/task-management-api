@@ -1,0 +1,29 @@
+meta {
+  name: Create Comment
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/tasks/{{taskId}}/comments
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "content": "This comment was created through the Bruno collection."
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  if (response.data?.id) {
+    bru.setEnvVar("commentId", response.data.id);
+    console.log("Comment ID saved:", response.data.id);
+  }
+}

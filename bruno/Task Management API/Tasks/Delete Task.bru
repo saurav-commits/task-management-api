@@ -1,0 +1,14 @@
+meta {
+  name: Delete Task
+  type: http
+  seq: 8
+}
+
+delete {
+  url: http://localhost:3000/tasks/{{taskId}}
+  body: none
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Create Task
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:3000/tasks
+  body: json
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "projectId": "76b4b87b-18ce-4a33-abed-b1e24f3639d7",
+    "title": "Bruno API Test Task",
+    "description": "Task created from Bruno collection",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2026-09-15"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+
+  if (response.data?.id) {
+    bru.setEnvVar("taskId", response.data.id);
+    console.log("Task ID saved:", response.data.id);
+  }
+}
